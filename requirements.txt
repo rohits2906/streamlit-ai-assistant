@@ -1,0 +1,7 @@
+streamlit
+groq
+python-dotenv
+numpy
+sentence-transformers
+pypdf
+torch==2.9.1
