@@ -66,6 +66,22 @@ file. Do not commit `.env` or share your API keys. The app uses
 `openai/gpt-oss-120b` by default; change `DEFAULT_MODEL` in
 `chatbot_memory_demo.py` to use another model available to your Groq account.
 
+## Deploy on Streamlit Community Cloud
+
+1. Push the project to GitHub without committing `.env`.
+2. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app
+   from this repository, select the `main` branch, and set the app file to
+   `chatbot_memory_demo.py`.
+3. In the app's **Settings → Secrets**, add your Groq key in TOML format:
+
+   ```toml
+   GROQ_API_KEY = "your-groq-api-key"
+   ```
+
+4. Save the secret and deploy the app. The app checks Streamlit secrets as well
+   as environment variables and a local `.env` file. Never commit API keys to
+   GitHub.
+
 ## Try the demo
 
 1. Attach a `.log` or `.txt` file and ask a question without mentioning

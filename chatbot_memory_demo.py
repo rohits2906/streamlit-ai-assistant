@@ -28,6 +28,16 @@ MAX_LOG_CHARS = 100_000
 MAX_WEATHER_TOOL_ROUNDS = 3
 
 
+def _get_groq_api_key() -> str:
+    api_key = os.environ.get("GROQ_API_KEY", "")
+    if api_key:
+        return api_key
+    try:
+        return st.secrets.get("GROQ_API_KEY", "")
+    except FileNotFoundError:
+        return ""
+
+
 def _new_conversation() -> str:
     conversation_id = uuid.uuid4().hex
     st.session_state["conversations"][conversation_id] = {
@@ -204,7 +214,7 @@ def _render_chat_history() -> None:
 def main() -> None:
     st.set_page_config(page_title="Anything", page_icon="💬")
     _initialize_conversations()
-    api_key = os.environ.get("GROQ_API_KEY", "")
+    api_key = _get_groq_api_key()
     model = DEFAULT_MODEL
 
     with st.sidebar:
@@ -253,7 +263,9 @@ def main() -> None:
     if not question and not uploaded_files:
         return
     if not api_key:
-        st.error("Set GROQ_API_KEY in the environment or in a .env file.")
+        st.error(
+            "Set GROQ_API_KEY in the environment, .env file, or Streamlit secrets."
+        )
         return
     if not model:
         st.error("Set DEFAULT_MODEL in chatbot_memory_demo.py.")
